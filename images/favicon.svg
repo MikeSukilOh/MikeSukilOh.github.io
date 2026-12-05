@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- 파비콘: 어두운 원 + 흰색 감쇠 진동 파형 (첫 화면 로고와 같은 모양) -->
+  <circle cx="24" cy="24" r="23" fill="#1b1f22" stroke="#ffffff" stroke-width="1.5"/>
+  <path d="M5 24 Q8 13 11 24 Q14 34 17 24 Q20 16 23 24 Q26 30 29 24 Q32 19 35 24 Q38 28 41 24 L43 24"
+        fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

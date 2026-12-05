@@ -1,0 +1,119 @@
+/* =========================================================
+   style.css — Tailwind로 표현하기 어려운 부분만 여기에 적는다
+   (배경 사진, 덮개(overlay), 등장 애니메이션, 글꼴)
+   ========================================================= */
+
+/* ---------- 부드러운 스크롤 ----------
+   메뉴 링크(#work 등)를 누르면 순간이동 대신 부드럽게 미끄러지듯 이동 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- 상단 헤더 ----------
+   평소: 투명. js/main.js 가 스크롤을 감지해 'header-scrolled' 이름표를 붙이면 어두워짐.
+   transition = 값이 바뀔 때 0.3초 동안 서서히 바뀌게 함 (계단 입력 대신 램프 입력) */
+#site-header {
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+#site-header.header-scrolled {
+  background-color: rgba(27, 31, 34, 0.8);
+  backdrop-filter: blur(8px); /* 헤더 뒤에 비치는 내용을 흐리게 */
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- 휴대폰용 햄버거 메뉴 ----------
+   js/main.js 가 버튼 클릭 시 헤더에 'menu-open' 이름표를 붙였다 뗐다 한다. */
+
+/* 평소: 펼침 메뉴와 ✕ 아이콘은 숨김 */
+#mobile-menu,
+#menu-button .icon-close {
+  display: none;
+}
+
+/* 메뉴가 열렸을 때: 펼침 메뉴 보이기, 아이콘 ☰ → ✕ 교체, 헤더 배경을 진하게 */
+#site-header.menu-open #mobile-menu,
+#site-header.menu-open #menu-button .icon-close {
+  display: block;
+}
+#site-header.menu-open #menu-button .icon-open {
+  display: none;
+}
+#site-header.menu-open {
+  background-color: rgba(27, 31, 34, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+/* 넓은 화면(640px 이상)에서는 메뉴가 열린 상태로 남아 있어도 펼침 메뉴를 숨김
+   (휴대폰을 가로로 돌리는 등 화면 폭이 바뀌는 경우 대비) */
+@media (min-width: 640px) {
+  #site-header.menu-open #mobile-menu {
+    display: none;
+  }
+}
+
+/* ---------- 언어 버튼: 현재 선택된 언어 ----------
+   js/main.js 가 선택된 버튼에 'lang-active' 이름표를 붙임 */
+.lang-btn.lang-active {
+  background-color: rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+}
+
+/* ---------- 글꼴(font) ----------
+   영문: Source Sans 3 / 한글: Noto Sans KR (index.html에서 Google Fonts로 불러옴)
+   글꼴을 못 불러오면 뒤에 적힌 시스템 글꼴(맑은 고딕 등)로 자동 대체된다. */
+body {
+  font-family: "Source Sans 3", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  background-color: #1b1f22; /* 사진이 뜨기 전 잠깐 보이는 바탕색 */
+  /* 한글 줄바꿈: 브라우저 기본값은 한글을 "글자 단위"로 끊어서 '전달경/로'처럼 단어가 잘림.
+     keep-all = 띄어쓰기(어절) 단위로만 줄을 바꿈 */
+  word-break: keep-all;
+}
+
+/* ---------- 배경 사진 ----------
+   position: fixed → 화면에 고정. 스크롤해도 사진은 움직이지 않는다.
+   inset: 0        → 위·아래·왼쪽·오른쪽 끝까지 꽉 채움
+   background-size: cover → 화면 비율이 달라도 빈틈 없이 채우고, 남는 부분은 잘라냄 */
+#bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url("../images/bg.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  /* 처음 열 때 사진이 살짝 커져 있다가 제자리로 돌아오는 효과 */
+  animation: bg-zoom 2.5s ease-out;
+}
+
+/* ---------- 어두운 덮개(overlay) ----------
+   ::after 는 #bg 위에 "가상의 층"을 하나 더 얹는 방법이다.
+   위쪽은 55%, 아래쪽은 70% 어둡게 → 흰 글자의 대비(contrast)를 확보 */
+#bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(19, 21, 25, 0.55),
+    rgba(19, 21, 25, 0.7)
+  );
+}
+
+/* ---------- 등장 애니메이션 ----------
+   @keyframes 는 "시간에 따른 값의 변화"를 정의한 것 (시간 이력 곡선과 비슷) */
+@keyframes bg-zoom {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 첫 화면 중앙 묶음이 아래에서 위로 부드럽게 나타남 */
+.fade-up {
+  animation: fade-up 1.2s ease-out both;
+}

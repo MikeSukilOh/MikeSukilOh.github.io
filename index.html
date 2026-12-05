@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- 문자 인코딩: 한글이 깨지지 않도록 UTF-8 지정 -->
+  <meta charset="UTF-8">
+  <!-- 휴대폰에서 화면 폭에 맞게 보이도록 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오석일 (Mike Oh) | 자동차 시험평가검증 엔지니어</title>
+  <meta name="description" content="1996년부터 경력 30년(소음진동 28년), 소음진동기술사·차량기술사, 제어기 협조제어 Fail Safety 검증 엔지니어 오석일(Mike Oh)의 프로필">
+  <!-- 파비콘(favicon): 브라우저 탭에 보이는 작은 아이콘 -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <!-- Tailwind CSS (CDN): class 이름만으로 디자인을 적용해 주는 도구. 인터넷 연결 필요 -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Google Fonts: 영문(Source Sans 3) + 한글(Noto Sans KR) 글꼴 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- 직접 만든 스타일 (배경 사진, 덮개, 헤더, 애니메이션) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- ※ 한/영 전환: data-i18n="이름표" 가 붙은 요소의 글자를
+       js/main.js 가 js/lang.js 사전에서 찾아 바꿔 넣는다.
+       HTML 안의 한국어는 JavaScript가 동작하지 않을 때 보이는 기본값 역할 -->
+<body class="min-h-screen text-white antialiased">
+
+  <!-- ① 배경 사진 + 어두운 덮개 (화면에 고정, css/style.css 의 #bg) -->
+  <div id="bg"></div>
+
+  <!-- ② 상단 헤더 네비게이션
+       fixed = 스크롤해도 항상 화면 맨 위에 붙어 있음
+       처음엔 투명, 스크롤하면 js/main.js 가 'header-scrolled' 이름표를 붙여 어둡게 바꿈 -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-30">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+
+      <!-- 왼쪽: 이름 로고 (누르면 맨 위로) -->
+      <a href="#home" class="pl-[0.3em] text-sm font-semibold uppercase tracking-[0.3em]">Mike Oh</a>
+
+      <!-- 오른쪽: 메뉴 링크 + 언어 버튼 + (휴대폰) 햄버거 버튼 -->
+      <div class="flex items-center gap-4 sm:gap-8">
+        <!-- 메뉴 링크: 휴대폰(sm 미만, 폭 640px 미만)에서는 숨기고 아래 햄버거 메뉴로 대체 -->
+        <nav class="hidden sm:block">
+          <ul class="flex gap-8 text-xs uppercase tracking-[0.25em] text-white/80">
+            <li><a href="#intro"   class="transition hover:text-white">Intro</a></li>
+            <li><a href="#skills"  class="transition hover:text-white">Skills</a></li>
+            <li><a href="#work"    class="transition hover:text-white">Work</a></li>
+            <li><a href="#contact" class="transition hover:text-white">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- 언어 전환 버튼: data-lang = 이 버튼이 고르는 언어
+             현재 언어 버튼에는 main.js 가 'lang-active' 이름표를 붙여 밝게 표시 -->
+        <div class="flex overflow-hidden rounded border border-white/60 text-xs tracking-widest">
+          <button type="button" class="lang-btn px-3 py-1.5 hover:bg-white/10" data-lang="ko">KO</button>
+          <button type="button" class="lang-btn px-3 py-1.5 hover:bg-white/10" data-lang="en">EN</button>
+        </div>
+
+        <!-- 햄버거 버튼(☰): 휴대폰에서만 보임 (sm:hidden = 640px 이상에서 숨김)
+             aria-expanded = 메뉴가 펼쳐졌는지 화면 낭독기에 알려 줌 (main.js 가 true/false 로 바꿈)
+             아이콘 2개 중 하나만 보임: 닫혀 있으면 ☰, 열려 있으면 ✕ (css/style.css 에서 전환) -->
+        <button type="button" id="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"
+                class="flex h-8 w-8 items-center justify-center rounded border border-white/60 sm:hidden">
+          <svg viewBox="0 0 24 24" class="icon-open w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg viewBox="0 0 24 24" class="icon-close w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- 휴대폰용 펼침 메뉴: 평소엔 숨김, 헤더에 'menu-open' 이름표가 붙으면 보임 (css/style.css)
+         mobile-link 이름표 = main.js 가 "링크를 누르면 메뉴 닫기"를 연결할 때 찾는 표시 -->
+    <nav id="mobile-menu" class="border-t border-white/10">
+      <ul class="flex flex-col px-6 pb-4 text-sm uppercase tracking-[0.25em]">
+        <li><a href="#intro"   class="mobile-link block border-b border-white/10 py-4">Intro</a></li>
+        <li><a href="#skills"  class="mobile-link block border-b border-white/10 py-4">Skills</a></li>
+        <li><a href="#work"    class="mobile-link block border-b border-white/10 py-4">Work</a></li>
+        <li><a href="#contact" class="mobile-link block py-4">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ③ 본문 -->
+  <main class="relative z-10">
+
+    <!-- ===== 첫 화면 (Hero) : 화면 높이만큼 꽉 채움 ===== -->
+    <section id="home" class="flex min-h-screen items-center justify-center px-6 pt-20 pb-12">
+      <div class="fade-up flex w-full max-w-3xl flex-col items-center text-center">
+
+        <!-- 원형 로고: 감쇠 자유진동(damped free vibration) 파형 아이콘 -->
+        <div class="flex h-24 w-24 items-center justify-center rounded-full border border-white/80">
+          <!-- w-16 = 폭 64px (원 지름 96px의 약 2/3) -->
+          <svg viewBox="0 0 48 24" class="w-16" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- 반주기마다 진폭이 줄어드는 곡선 (Q = 2차 베지어 곡선 한 조각) -->
+            <path d="M2 12 Q5 1 8 12 Q11 22 14 12 Q17 4 20 12 Q23 18 26 12 Q29 7 32 12 Q35 16 38 12 Q41 10 44 12 L46 12"/>
+          </svg>
+        </div>
+
+        <!-- 세로선: 로고와 가로선 박스를 이어 줌 -->
+        <div class="h-12 w-px bg-white/70"></div>
+
+        <!-- 위·아래 가로선이 있는 이름 박스 -->
+        <div class="w-full border-y border-white/70 px-4 py-10">
+          <!-- tracking = 글자 간격. 마지막 글자 뒤에도 간격이 붙어 중심이 오른쪽으로 밀리므로
+               같은 양만큼 왼쪽 여백(pl)을 줘서 시각적 중심을 맞춘다 -->
+          <h1 class="pl-[0.35em] text-4xl font-semibold uppercase tracking-[0.35em] sm:text-5xl">
+            Mike Oh
+          </h1>
+          <p class="mt-6 pl-[0.2em] text-sm tracking-[0.2em] text-white/90 sm:text-base" data-i18n="hero.subtitle">
+            오석일 · 자동차 시험평가검증 엔지니어
+          </p>
+          <p class="mt-3 pl-[0.15em] text-xs uppercase tracking-[0.15em] text-white/70 sm:text-sm" data-i18n="hero.tagline">
+            경력 30년 · 소음진동기술사 · 차량기술사
+          </p>
+        </div>
+
+        <!-- 세로선: 가로선 박스와 메뉴를 이어 줌 -->
+        <div class="h-12 w-px bg-white/70"></div>
+
+        <!-- 메뉴 버튼 4개: 휴대폰에서는 세로, 넓은 화면(sm 이상)에서는 가로로 배치
+             각 칸(li) 폭을 w-40(160px)으로 고정 → 글자 수와 관계없이 4칸이 같은 폭 -->
+        <nav>
+          <ul class="flex w-56 flex-col divide-y divide-white/70 rounded border border-white/70
+                     sm:w-auto sm:flex-row sm:divide-x sm:divide-y-0">
+            <li class="sm:w-40"><a href="#intro"   class="block py-3 pl-[0.3em] text-center text-sm uppercase tracking-[0.3em] transition hover:bg-white/10">Intro</a></li>
+            <li class="sm:w-40"><a href="#skills"  class="block py-3 pl-[0.3em] text-center text-sm uppercase tracking-[0.3em] transition hover:bg-white/10">Skills</a></li>
+            <li class="sm:w-40"><a href="#work"    class="block py-3 pl-[0.3em] text-center text-sm uppercase tracking-[0.3em] transition hover:bg-white/10">Work</a></li>
+            <li class="sm:w-40"><a href="#contact" class="block py-3 pl-[0.3em] text-center text-sm uppercase tracking-[0.3em] transition hover:bg-white/10">Contact</a></li>
+          </ul>
+        </nav>
+
+      </div>
+    </section>
+
+    <!-- ===== 아래 섹션들: 반투명 어두운 판 위에 표시 (배경 사진이 은은하게 비침) ===== -->
+    <div class="bg-[#1b1f22]/85 backdrop-blur-sm">
+
+      <!-- ===== INTRO (소개) 섹션 =====
+           넓은 화면(lg)에서는 왼쪽: 소개글 + 숫자 / 오른쪽: 경력 타임라인 2단 배치 -->
+      <section id="intro" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-16 sm:py-24">
+
+        <!-- 섹션 제목 (WORK 섹션과 같은 형식) -->
+        <div class="mb-14 text-center">
+          <h2 class="pl-[0.3em] text-2xl font-semibold uppercase tracking-[0.3em]">Intro</h2>
+          <div class="mx-auto mt-4 h-px w-12 bg-white/60"></div>
+          <p class="mt-4 text-sm tracking-[0.15em] text-white/70" data-i18n="intro.sub">소개</p>
+        </div>
+
+        <div class="grid gap-14 lg:grid-cols-2">
+
+          <!-- 왼쪽: 소개글 + 숫자 강조 -->
+          <div>
+            <!-- 굵은 글씨(strong)가 문장 중간에 있어서 앞·굵은 부분·뒤 3조각으로 나눠 번역 -->
+            <p class="text-lg leading-relaxed text-white/90">
+              <span data-i18n="intro.p1.before">기계공학(소음진동) 석사 졸업 후 1996년부터 30년간 일해 온 엔지니어로, 그중 </span><strong class="font-semibold text-white" data-i18n="intro.p1.strong">28년을 소음진동(NVH) 개발</strong><span data-i18n="intro.p1.after">에 전념했습니다.</span>
+            </p>
+            <p class="mt-5 leading-relaxed text-white/75" data-i18n="intro.p2">
+              상용차, 광디스크 드라이브(ODD), 승용차 파워트레인까지 다양한 제품의 소음진동 문제를 다뤘습니다.
+              문제를 정확히 정의하고, 계측으로 물리적 원인을 규명한 뒤 해답을 찾는 것을 원칙으로 삼고 있습니다.
+              2024년부터는 제어기 협조제어 Fail Safety 검증을 맡아, 시험평가 경험을 새로운 분야로 넓혀 가고 있습니다.
+            </p>
+
+            <!-- 숫자 강조: 3칸 격자(grid). 숫자는 그대로, 단위와 설명만 번역
+                 경력 30년 = 1996~2026, 소음진동 28년 = 1996~2024 -->
+            <div class="mt-10 grid grid-cols-3 divide-x divide-white/20 border-y border-white/20 py-6 text-center">
+              <div>
+                <p class="text-4xl font-light">30<span class="text-xl" data-i18n="stat.unit.years">년</span></p>
+                <p class="mt-2 text-xs tracking-[0.15em] text-white/60" data-i18n="stat1.label">경력</p>
+              </div>
+              <div>
+                <p class="text-4xl font-light">28<span class="text-xl" data-i18n="stat.unit.years">년</span></p>
+                <p class="mt-2 text-xs tracking-[0.15em] text-white/60" data-i18n="stat2.label">소음진동 개발</p>
+              </div>
+              <div>
+                <p class="text-4xl font-light">2<span class="text-xl" data-i18n="stat.unit.count">개</span></p>
+                <p class="mt-2 text-xs tracking-[0.15em] text-white/60" data-i18n="stat3.label">기술사 자격</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 오른쪽: 경력 타임라인
+               ol(순서 목록)의 왼쪽 테두리(border-l)가 세로 시간축 역할,
+               각 항목의 동그라미(점)를 absolute 로 시간축 위에 정확히 올려놓음 -->
+          <!-- 항목 구성: 작은 글씨(연도) → 제목(회사·자격) → 설명(업무)
+               연도는 두 언어 공통이라 번역하지 않음. 석사는 연도 없이 표시
+               기술사 취득 항목은 점을 마름모(rotate-45)로 바꿔 회사 경력과 구분 -->
+          <ol class="relative ml-2 space-y-9 border-l border-white/30 pl-8">
+            <li class="relative">
+              <span class="absolute -left-[38px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-[#1b1f22]"></span>
+              <p class="text-xs uppercase tracking-[0.2em] text-white/50">Education</p>
+              <h3 class="mt-1 text-lg font-semibold" data-i18n="t1.title">기계공학 석사 (소음진동)</h3>
+              <p class="mt-1 text-sm text-white/70" data-i18n="t1.desc">소음진동을 세부 전공으로 석사 과정 졸업</p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[38px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-[#1b1f22]"></span>
+              <p class="text-xs uppercase tracking-[0.2em] text-white/50">1996</p>
+              <h3 class="mt-1 text-lg font-semibold" data-i18n="t2.title">삼성중공업</h3>
+              <p class="mt-1 text-sm text-white/70" data-i18n="t2.desc">상용차 NVH 개발</p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[38px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-[#1b1f22]"></span>
+              <p class="text-xs uppercase tracking-[0.2em] text-white/50">2000</p>
+              <h3 class="mt-1 text-lg font-semibold" data-i18n="t3.title">삼성전자</h3>
+              <p class="mt-1 text-sm text-white/70" data-i18n="t3.desc">광디스크 드라이브(ODD) 소음진동 개발</p>
+            </li>
+            <li class="relative">
+              <!-- 자격 취득: 마름모 점 -->
+              <span class="absolute -left-[38px] top-1.5 h-3 w-3 rotate-45 border-2 border-white bg-[#1b1f22]"></span>
+              <p class="text-xs uppercase tracking-[0.2em] text-white/50">2002 · Certification</p>
+              <h3 class="mt-1 text-lg font-semibold" data-i18n="t4.title">소음진동기술사 취득</h3>
+              <p class="mt-1 text-sm text-white/70" data-i18n="t4.desc">국가기술자격 최상위 등급(기술사)</p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[38px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-[#1b1f22]"></span>
+              <p class="text-xs uppercase tracking-[0.2em] text-white/50">2003</p>
+              <h3 class="mt-1 text-lg font-semibold" data-i18n="t5.title">현대자동차 · 파워트레인 NVH</h3>
+              <p class="mt-1 text-sm text-white/70" data-i18n="t5.desc">자동변속기·수동변속기·CVT 개발, 구동계 NVH (2017년부터 파트장)</p>
+            </li>
+            <li class="relative">
+              <span class="absolute -left-[38px] top-1.5 h-3 w-3 rotate-45 border-2 border-white bg-[#1b1f22]"></span>
+              <p class="text-xs uppercase tracking-[0.2em] text-white/50">2020 · Certification</p>
+              <h3 class="mt-1 text-lg font-semibold" data-i18n="t6.title">차량기술사 취득</h3>
+              <p class="mt-1 text-sm text-white/70" data-i18n="t6.desc">두 번째 기술사 자격</p>
+            </li>
+            <li class="relative">
+              <!-- 현재 진행 중인 항목은 속이 찬 점으로 구분 -->
+              <span class="absolute -left-[38px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-white"></span>
+              <p class="text-xs uppercase tracking-[0.2em] text-white/50">2024 – Now</p>
+              <h3 class="mt-1 text-lg font-semibold" data-i18n="t7.title">현대자동차 · 제어 안전 검증</h3>
+              <p class="mt-1 text-sm text-white/70" data-i18n="t7.desc">제어기 협조제어 Fail Safety 검증</p>
+            </li>
+          </ol>
+
+        </div>
+      </section>
+
+      <!-- ===== SKILLS (기술 스펙) 섹션 ===== -->
+      <section id="skills" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-16 sm:py-24">
+
+        <div class="mb-14 text-center">
+          <h2 class="pl-[0.3em] text-2xl font-semibold uppercase tracking-[0.3em]">Skills</h2>
+          <div class="mx-auto mt-4 h-px w-12 bg-white/60"></div>
+          <p class="mt-4 text-sm tracking-[0.15em] text-white/70" data-i18n="skills.sub">기술 스펙</p>
+        </div>
+
+        <!-- 강조 문구: 소음진동 문제 해결 경험 분야 -->
+        <p class="mb-12 text-center text-lg leading-relaxed text-white/90">
+          <span data-i18n="skills.fields">차량 · 기계 · 공장 · 건물 · 환경</span><br class="sm:hidden">
+          <span class="text-white/70" data-i18n="skills.strength"> — 다양한 소음진동 문제 해결 경험과 역량</span>
+        </p>
+
+        <!-- 3묶음: 휴대폰 1열 → 넓은 화면(md, 768px 이상) 3열 -->
+        <div class="grid gap-6 md:grid-cols-3">
+
+          <!-- 묶음 1: 전문 분야 -->
+          <div class="rounded-lg border border-white/15 bg-white/5 p-7">
+            <p class="text-xs uppercase tracking-[0.2em] text-white/50">Expertise</p>
+            <h3 class="mt-1 text-lg font-semibold" data-i18n="skills.expertise">전문 분야</h3>
+            <!-- 목록 앞의 작은 선(—)은 그대로 두고, 뒤의 글자(span)만 번역 -->
+            <ul class="mt-6 space-y-3 text-sm text-white/80">
+              <li class="flex gap-3"><span class="text-white/40">—</span><span data-i18n="ex1">차량 소음진동(NVH) 문제 해결</span></li>
+              <li class="flex gap-3"><span class="text-white/40">—</span><span data-i18n="ex2">기계·설비 진동 진단</span></li>
+              <li class="flex gap-3"><span class="text-white/40">—</span><span data-i18n="ex3">공장·건물 소음진동 저감</span></li>
+              <li class="flex gap-3"><span class="text-white/40">—</span><span data-i18n="ex4">환경 소음진동 평가</span></li>
+              <li class="flex gap-3"><span class="text-white/40">—</span><span data-i18n="ex5">제어기 협조제어 Fail Safety 검증</span></li>
+            </ul>
+          </div>
+
+          <!-- 묶음 2: 자격 -->
+          <div class="rounded-lg border border-white/15 bg-white/5 p-7">
+            <p class="text-xs uppercase tracking-[0.2em] text-white/50">Certifications</p>
+            <h3 class="mt-1 text-lg font-semibold" data-i18n="skills.certs">자격</h3>
+            <ul class="mt-6 space-y-4">
+              <li class="flex items-center gap-4 rounded border border-white/20 px-4 py-3">
+                <!-- 원 안의 PE = Professional Engineer (기술사의 영문 명칭) -->
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/60 text-xs font-semibold">PE</span>
+                <div>
+                  <p class="font-semibold" data-i18n="cert1.name">소음진동기술사</p>
+                  <p class="text-xs text-white/50" data-i18n="cert1.sub">Professional Engineer, Noise &amp; Vibration · 2002</p>
+                </div>
+              </li>
+              <li class="flex items-center gap-4 rounded border border-white/20 px-4 py-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/60 text-xs font-semibold">PE</span>
+                <div>
+                  <p class="font-semibold" data-i18n="cert2.name">차량기술사</p>
+                  <p class="text-xs text-white/50" data-i18n="cert2.sub">Professional Engineer, Vehicle · 2020</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 묶음 3: 도구 (도구 이름은 고유명사라 번역하지 않음) -->
+          <div class="rounded-lg border border-white/15 bg-white/5 p-7">
+            <p class="text-xs uppercase tracking-[0.2em] text-white/50">Tools</p>
+            <h3 class="mt-1 text-lg font-semibold" data-i18n="skills.tools">도구 · 계측 장비</h3>
+            <!-- flex-wrap = 한 줄에 다 안 들어가면 다음 줄로 자동 줄바꿈 -->
+            <ul class="mt-6 flex flex-wrap gap-2 text-sm">
+              <li class="rounded-full border border-white/30 px-4 py-1.5">Python</li>
+              <li class="rounded-full border border-white/30 px-4 py-1.5">MATLAB</li>
+              <li class="rounded-full border border-white/30 px-4 py-1.5">LMS Test.Lab</li>
+              <li class="rounded-full border border-white/30 px-4 py-1.5">ArtemiS</li>
+            </ul>
+            <p class="mt-6 text-sm leading-relaxed text-white/70" data-i18n="skills.toolsNote">
+              그 밖에 각종 소음진동 계측기 사용 가능
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== WORK (프로젝트) 섹션 =====
+           scroll-mt-20 = 메뉴로 이동했을 때 고정 헤더(높이 64px)에 제목이 가려지지 않도록 위쪽 여유 -->
+      <section id="work" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-16 sm:py-24">
+
+        <!-- 섹션 제목 -->
+        <div class="mb-14 text-center">
+          <h2 class="pl-[0.3em] text-2xl font-semibold uppercase tracking-[0.3em]">Work</h2>
+          <div class="mx-auto mt-4 h-px w-12 bg-white/60"></div>
+          <p class="mt-4 text-sm tracking-[0.15em] text-white/70" data-i18n="work.sub">프로젝트 · 포트폴리오</p>
+        </div>
+
+        <!-- 카드 배치(grid): 휴대폰 1열 → 태블릿(sm) 2열 → PC(lg, 폭 1024px 이상) 4열
+             ※ 카드 문장은 예시입니다. 실제 경력에 맞게 js/lang.js 에서 직접 수정하세요. -->
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+          <!-- 카드 1: 차량 NVH 개발 -->
+          <article class="flex flex-col rounded-lg border border-white/15 bg-white/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/10">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/60">
+              <!-- 자동차 아이콘 -->
+              <svg viewBox="0 0 24 24" class="w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 16H3v-3l2-5h14l2 5v3h-1.5"/><path d="M3 13h18"/><path d="M8.5 16h7"/>
+                <circle cx="6.5" cy="16.5" r="1.8"/><circle cx="17.5" cy="16.5" r="1.8"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold" data-i18n="card1.title">파워트레인·구동계 NVH</h3>
+            <p class="mt-1 text-xs uppercase tracking-[0.2em] text-white/50" data-i18n="card1.sub">Powertrain NVH</p>
+            <!-- flex-1 = 남는 세로 공간을 설명 문단이 차지 → 태그 줄이 카드 맨 아래로 정렬됨 -->
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-white/75" data-i18n="card1.desc">
+              현대자동차에서 자동변속기·수동변속기·CVT 개발과 구동계 NVH 담당.
+              계측과 분석으로 원인을 규명하고 대책을 수립·검증.
+            </p>
+            <ul class="mt-6 flex flex-wrap gap-2 text-xs text-white/80">
+              <li class="rounded-full border border-white/25 px-3 py-1">AT · MT · CVT</li>
+              <li class="rounded-full border border-white/25 px-3 py-1">Driveline</li>
+              <li class="rounded-full border border-white/25 px-3 py-1">NVH</li>
+            </ul>
+          </article>
+
+          <!-- 카드 2: 차량 제어 안전 검증 -->
+          <article class="flex flex-col rounded-lg border border-white/15 bg-white/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/10">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/60">
+              <!-- 방패 + 체크 아이콘 -->
+              <svg viewBox="0 0 24 24" class="w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold" data-i18n="card2.title">협조제어 Fail Safety 검증</h3>
+            <p class="mt-1 text-xs uppercase tracking-[0.2em] text-white/50" data-i18n="card2.sub">Control Safety Validation</p>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-white/75" data-i18n="card2.desc">
+              2024년부터 여러 제어기가 협조하는 기능이 고장 상황에서도 안전하게 동작하는지(Fail Safety) 검증.
+            </p>
+            <ul class="mt-6 flex flex-wrap gap-2 text-xs text-white/80">
+              <li class="rounded-full border border-white/25 px-3 py-1">Fail Safety</li>
+              <li class="rounded-full border border-white/25 px-3 py-1">Cooperative Control</li>
+              <li class="rounded-full border border-white/25 px-3 py-1">Validation</li>
+            </ul>
+          </article>
+
+          <!-- 카드 3: 소음진동 문제 해결 -->
+          <article class="flex flex-col rounded-lg border border-white/15 bg-white/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/10">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/60">
+              <!-- 공장 건물 아이콘 -->
+              <svg viewBox="0 0 24 24" class="w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 20V10l5 3v-3l5 3V6h7v14z"/><path d="M2 20h20"/><path d="M16 10h1M16 14h1"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold" data-i18n="card3.title">소음진동 문제 해결</h3>
+            <p class="mt-1 text-xs uppercase tracking-[0.2em] text-white/50" data-i18n="card3.sub">Noise &amp; Vibration Troubleshooting</p>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-white/75" data-i18n="card3.desc">
+              차량뿐 아니라 기계·공장·건물·환경 소음진동 문제도 계측으로 정의하고,
+              원인 규명과 저감 대책을 세울 수 있습니다.
+            </p>
+            <ul class="mt-6 flex flex-wrap gap-2 text-xs text-white/80">
+              <li class="rounded-full border border-white/25 px-3 py-1">Field Test</li>
+              <li class="rounded-full border border-white/25 px-3 py-1">Isolation</li>
+              <li class="rounded-full border border-white/25 px-3 py-1">Environment</li>
+            </ul>
+          </article>
+
+          <!-- 카드 4: Python 계측 데이터 분석 -->
+          <article class="flex flex-col rounded-lg border border-white/15 bg-white/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/10">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/60">
+              <!-- 그래프 아이콘 -->
+              <svg viewBox="0 0 24 24" class="w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18"/><path d="M7 15l3-4 3 2 5-7"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold" data-i18n="card4.title">Python 계측 데이터 분석</h3>
+            <p class="mt-1 text-xs uppercase tracking-[0.2em] text-white/50" data-i18n="card4.sub">Data Analysis</p>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-white/75" data-i18n="card4.desc">
+              Python·MATLAB으로 계측 데이터 후처리를 자동화.
+              FFT·필터링·통계 분석과 리포트 생성까지 한 번에.
+            </p>
+            <ul class="mt-6 flex flex-wrap gap-2 text-xs text-white/80">
+              <li class="rounded-full border border-white/25 px-3 py-1">Python</li>
+              <li class="rounded-full border border-white/25 px-3 py-1">MATLAB</li>
+              <li class="rounded-full border border-white/25 px-3 py-1">FFT</li>
+            </ul>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== CONTACT (연락처) 섹션 ===== -->
+      <section id="contact" class="mx-auto max-w-3xl scroll-mt-20 px-6 py-16 sm:py-24 text-center">
+
+        <div class="mb-14">
+          <h2 class="pl-[0.3em] text-2xl font-semibold uppercase tracking-[0.3em]">Contact</h2>
+          <div class="mx-auto mt-4 h-px w-12 bg-white/60"></div>
+          <p class="mt-4 text-sm tracking-[0.15em] text-white/70" data-i18n="contact.sub">연락처</p>
+        </div>
+
+        <!-- 원형 말풍선 아이콘 (첫 화면 로고와 같은 원 테두리 스타일) -->
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-white/70">
+          <svg viewBox="0 0 24 24" class="w-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>
+          </svg>
+        </div>
+
+        <!-- 줄바꿈(br) 앞뒤를 2조각으로 나눠 번역 -->
+        <p class="mt-8 leading-relaxed text-white/80">
+          <span data-i18n="contact.line1">소음진동 · 시험평가 분야의 기술 교류와 연락을 환영합니다.</span><br>
+          <span data-i18n="contact.line2">LinkedIn으로 연락 주세요.</span>
+        </p>
+
+        <!-- LinkedIn 버튼
+             ※ 이메일은 스팸 수집을 막기 위해 사이트에 적지 않는다. 연락은 LinkedIn으로.
+             href = LinkedIn 프로필 주소 (바꿀 때는 이 한 곳만 고치면 됨)
+             target="_blank" = 새 탭에서 열기
+             rel="noopener noreferrer" = 새 탭의 페이지가 이 페이지를 조작하지 못하게 하는 보안 설정 -->
+        <div class="mt-10 flex justify-center">
+          <a href="https://www.linkedin.com/in/sukil-oh-b81198118/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-3 rounded border border-white bg-white px-7 py-3 text-sm font-semibold tracking-[0.1em] text-[#1b1f22] transition hover:bg-white/85">
+            <!-- 'in' 글자 배지 (LinkedIn을 나타내는 단순 표시) -->
+            <span class="flex h-6 w-6 items-center justify-center rounded-sm bg-[#1b1f22] text-xs font-bold tracking-normal text-white">in</span>
+            <span data-i18n="contact.linkedin">LinkedIn 프로필 보기</span>
+            <!-- ↗ 아이콘: 외부 사이트(새 탭)로 이동한다는 표시 -->
+            <svg viewBox="0 0 24 24" class="w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8"/>
+            </svg>
+          </a>
+        </div>
+
+      </section>
+
+      <!-- ===== 맨 아래 footer: 저작권 표시와 사진 출처 ===== -->
+      <footer class="border-t border-white/10 py-8 text-center text-[0.7rem] uppercase tracking-[0.25em] text-white/50">
+        &copy; 2026 Mike Oh. Photo:
+        <a href="https://unsplash.com" target="_blank" rel="noopener"
+           class="border-b border-dotted border-white/50 hover:text-white">Unsplash</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- JavaScript는 body 맨 끝에서 불러옴: 위의 HTML 요소들이 다 만들어진 뒤에 실행되어야
+       document.getElementById() 로 요소를 찾을 수 있기 때문.
+       순서 중요: lang.js(사전)를 먼저 불러와야 main.js 가 사전(translations)을 쓸 수 있다 -->
+  <script src="js/lang.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
