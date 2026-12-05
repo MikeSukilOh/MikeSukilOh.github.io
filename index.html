@@ -6,7 +6,7 @@
   <!-- 휴대폰에서 화면 폭에 맞게 보이도록 하는 설정 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>오석일 (Mike Oh) | 자동차 시험평가검증 엔지니어</title>
-  <meta name="description" content="1996년부터 경력 30년(소음진동 28년), 소음진동기술사·차량기술사, 제어기 협조제어 Fail Safety 검증 엔지니어 오석일(Mike Oh)의 프로필">
+  <meta name="description" content="1996년부터 자동차 소음진동(NVH) 개발과 시험평가를 해 온 엔지니어, 소음진동기술사·차량기술사, 제어기 협조제어 Fail Safety 검증 엔지니어 오석일(Mike Oh)의 프로필">
   <!-- 파비콘(favicon): 브라우저 탭에 보이는 작은 아이콘 -->
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
@@ -168,10 +168,12 @@
             </p>
 
             <!-- 숫자 강조: 3칸 격자(grid). 숫자는 그대로, 단위와 설명만 번역
-                 경력 30년 = 1996~2026, 소음진동 28년 = 1996~2024 -->
+                 경력 = 1996년 2월부터 오늘까지 만 연수 (js/main.js 가 자동 계산해 data-career-years 칸을 채움.
+                 안의 30은 JavaScript가 동작하지 않을 때만 보이는 기본값)
+                 소음진동 28년 = 1996~2024 (고정) -->
             <div class="mt-10 grid grid-cols-3 divide-x divide-white/20 border-y border-white/20 py-6 text-center">
               <div>
-                <p class="text-4xl font-light">30<span class="text-xl" data-i18n="stat.unit.years">년</span></p>
+                <p class="text-4xl font-light"><span data-career-years>30</span><span class="text-xl" data-i18n="stat.unit.years">년</span></p>
                 <p class="mt-2 text-xs tracking-[0.15em] text-white/60" data-i18n="stat1.label">경력</p>
               </div>
               <div>

@@ -17,11 +17,11 @@ const translations = {
 
     // 첫 화면
     "hero.subtitle": "오석일 · 자동차 시험평가검증 엔지니어",
-    "hero.tagline": "경력 30년 · 소음진동기술사 · 차량기술사",
+    "hero.tagline": "경력 {years}년 · 소음진동기술사 · 차량기술사",
 
     // INTRO
     "intro.sub": "소개",
-    "intro.p1.before": "기계공학(소음진동) 석사 졸업 후 1996년부터 30년간 일해 온 엔지니어로, 그중 ",
+    "intro.p1.before": "기계공학(소음진동) 석사 졸업 후 1996년부터 {years}년간 일해 온 엔지니어로, 그중 ",
     "intro.p1.strong": "28년을 소음진동(NVH) 개발",
     "intro.p1.after": "에 전념했습니다.",
     "intro.p2": "상용차, 광디스크 드라이브(ODD), 승용차 파워트레인까지 다양한 제품의 소음진동 문제를 다뤘습니다. 문제를 정확히 정의하고, 계측으로 물리적 원인을 규명한 뒤 해답을 찾는 것을 원칙으로 삼고 있습니다. 2024년부터는 제어기 협조제어 Fail Safety 검증을 맡아, 시험평가 경험을 새로운 분야로 넓혀 가고 있습니다.",
@@ -93,11 +93,11 @@ const translations = {
 
     // Hero
     "hero.subtitle": "Suk Il Oh · Automotive Test & Validation Engineer",
-    "hero.tagline": "30 Years of Experience · P.E. Noise & Vibration · P.E. Vehicle",
+    "hero.tagline": "{years} Years of Experience · P.E. Noise & Vibration · P.E. Vehicle",
 
     // INTRO
     "intro.sub": "About Me",
-    "intro.p1.before": "An engineer with 30 years of experience since 1996, following a master's degree in mechanical engineering — including ",
+    "intro.p1.before": "An engineer with {years} years of experience since 1996, following a master's degree in mechanical engineering — including ",
     "intro.p1.strong": "28 years in noise & vibration (NVH) development",
     "intro.p1.after": ".",
     "intro.p2": "I have worked on noise and vibration across commercial vehicles, optical disc drives (ODD) and passenger-car powertrains. My principle is to define the problem precisely, identify the physical root cause through measurement, and only then look for the solution. Since 2024, I have been validating the fail-safety of cooperative control between vehicle controllers, extending my test and evaluation experience into a new field.",

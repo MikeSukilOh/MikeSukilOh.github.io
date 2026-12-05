@@ -29,6 +29,39 @@ window.addEventListener("scroll", updateHeader);
 updateHeader();
 
 
+// ---------- 1-1) 경력 연수 자동 계산 ----------
+// 매년 "30년"을 손으로 고치지 않도록, 페이지를 열 때 오늘 날짜로 계산한다.
+
+// 경력 시작: 삼성중공업 입사 1996년 2월 (일(day)은 몰라서 그 달 1일로 간주)
+const CAREER_START = { year: 1996, month: 2 };
+
+// 만(滿) 연수 계산 함수. 입력 = 날짜(Date), 출력 = 꽉 채운 햇수(정수)
+// 예: 2026년 12월 → 30, 2027년 1월 → 30, 2027년 2월 → 31
+// 날짜를 입력으로 받게 만든 이유: 미래 날짜를 넣어 보며 시험할 수 있도록
+function getCareerYears(today) {
+  // 우선 연도 차이를 구함 (2027 - 1996 = 31)
+  let years = today.getFullYear() - CAREER_START.year;
+
+  // getMonth()는 0~11을 돌려주므로 +1 해서 1~12월로 맞춤
+  const currentMonth = today.getMonth() + 1;
+
+  // 올해 입사 기념월(2월)이 아직 안 왔으면 1년을 빼야 "만 연수"가 됨
+  if (currentMonth < CAREER_START.month) {
+    years = years - 1;
+  }
+  return years;
+}
+
+// new Date() = 방문자 컴퓨터의 "지금" 날짜·시각
+const careerYears = getCareerYears(new Date());
+
+// 숫자 칸(<span data-career-years>)에 계산 결과를 넣음
+const yearNumberElements = document.querySelectorAll("[data-career-years]");
+for (const element of yearNumberElements) {
+  element.textContent = careerYears;
+}
+
+
 // ---------- 2) 한/영 언어 전환 ----------
 
 let currentLang = "ko"; // 현재 언어 (처음엔 한국어)
@@ -54,8 +87,10 @@ function setLanguage(lang) {
       // 사전에 이름표가 없으면 경고만 남기고 원래 글자 유지 (F12 콘솔에서 확인 가능)
       console.warn("번역 없음:", lang, key);
     } else {
+      // 문장 안의 {years} 자리표시를 계산한 경력 연수로 바꿔 끼움
+      // 예: "경력 {years}년" → "경력 30년"
       // textContent = 요소 안의 글자. (HTML 태그로 해석하지 않으므로 안전)
-      element.textContent = text;
+      element.textContent = text.replace("{years}", careerYears);
     }
   }
 
