@@ -46,6 +46,12 @@ const translations = {
     "t6.desc": "두 번째 기술사 자격",
     "t7.title": "현대자동차 · 제어 안전 검증",
     "t7.desc": "제어기 협조제어 Fail Safety 검증",
+    "t8.title": "건설기계설비기사 취득",
+    "t8.desc": "국가기술자격 기사 · 기계장비설비·설치 분야",
+    "t9.title": "일반기계기사 취득",
+    "t9.desc": "국가기술자격 기사 · 기계제작 분야",
+    "t10.title": "소음진동기사 취득",
+    "t10.desc": "국가기술자격 기사 · 환경 분야",
 
     // SKILLS
     "skills.sub": "기술 스펙",
@@ -62,6 +68,12 @@ const translations = {
     "cert1.sub": "Professional Engineer, Noise & Vibration · 2002",
     "cert2.name": "차량기술사",
     "cert2.sub": "Professional Engineer, Vehicle · 2020",
+    "cert3.name": "소음진동기사",
+    "cert3.sub": "Engineer, Noise & Vibration · 1998",
+    "cert4.name": "일반기계기사",
+    "cert4.sub": "Engineer, General Machinery · 1995",
+    "cert5.name": "건설기계설비기사",
+    "cert5.sub": "Engineer, Construction Machinery & Equipment · 1993",
     "skills.tools": "도구 · 계측 장비",
     "skills.toolsNote": "그 밖에 각종 소음진동 계측기 사용 가능",
 
@@ -84,7 +96,10 @@ const translations = {
     "contact.sub": "연락처",
     "contact.line1": "소음진동 · 시험평가 분야의 기술 교류와 연락을 환영합니다.",
     "contact.line2": "LinkedIn으로 연락 주세요.",
-    "contact.linkedin": "LinkedIn 프로필 보기"
+    "contact.linkedin": "LinkedIn 프로필 보기",
+
+    // FOOTER
+    "footer.updated": "최근 업데이트 2026.12"
   },
 
   // ---------------- 영어 ----------------
@@ -122,6 +137,12 @@ const translations = {
     "t6.desc": "Second Professional Engineer license",
     "t7.title": "Hyundai Motor Company · Control Safety Validation",
     "t7.desc": "Fail-safety validation of cooperative control between controllers",
+    "t8.title": "Engineer, Construction Machinery & Equipment",
+    "t8.desc": "Korean national technical qualification (Engineer grade)",
+    "t9.title": "Engineer, General Machinery",
+    "t9.desc": "Korean national technical qualification (Engineer grade)",
+    "t10.title": "Engineer, Noise & Vibration",
+    "t10.desc": "Korean national technical qualification (Engineer grade)",
 
     // SKILLS
     "skills.sub": "Technical Skills",
@@ -138,6 +159,12 @@ const translations = {
     "cert1.sub": "소음진동기술사 (Korea) · 2002",
     "cert2.name": "P.E., Vehicle",
     "cert2.sub": "차량기술사 (Korea) · 2020",
+    "cert3.name": "Engineer, Noise & Vibration",
+    "cert3.sub": "소음진동기사 (Korea) · 1998",
+    "cert4.name": "Engineer, General Machinery",
+    "cert4.sub": "일반기계기사 (Korea) · 1995",
+    "cert5.name": "Engineer, Construction Machinery & Equipment",
+    "cert5.sub": "건설기계설비기사 (Korea) · 1993",
     "skills.tools": "Tools & Instruments",
     "skills.toolsNote": "Plus a wide range of noise & vibration measurement instruments",
 
@@ -160,6 +187,9 @@ const translations = {
     "contact.sub": "Get in Touch",
     "contact.line1": "I'm always glad to connect with people in noise & vibration and test & validation.",
     "contact.line2": "Feel free to reach out on LinkedIn.",
-    "contact.linkedin": "View LinkedIn Profile"
+    "contact.linkedin": "View LinkedIn Profile",
+
+    // FOOTER
+    "footer.updated": "Last updated Dec 2026"
   }
 };
